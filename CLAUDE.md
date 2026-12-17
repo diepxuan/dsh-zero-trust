@@ -76,7 +76,7 @@ Nguyên tắc bắt buộc:
 - Patch idempotent; plugin không tạo file backup — rollback = cài lại package DSH.
 - Không hạ lớp bảo vệ nào khác: Origin fence, cross-site/DNS-rebinding checks, `--trusted-host`, Cloudflare Access.
 - Không tự restart `dsh-web` hay thao tác ghi vào `/root/.dsh/profiles/` mà không xin Sếp.
-- Remote `git@github.com:diepxuan/dsh-zero-trust.git`, branch chính `main`: mỗi task = 1 branch = 1 PR, không commit thẳng `main`; không push/tạo PR/merge nếu Sếp không yêu cầu rõ.
+- Remote `git@github.com:diepxuan/dsh-zero-trust.git`, branch chính `main`: mỗi task = 1 branch = 1 PR mới, hoặc cập nhật PR đang mở liên quan; không commit thẳng `main`; được tự tạo PR cho task/heartbeat, chỉ commit + push lên PR mới/PR đang mở liên quan; không push main; không tự merge/close.
 - Không tự cài/publish package (`npm install/publish`) khi chưa được Sếp chấp thuận.
 - Plugin chỉ là nửa client; nửa edge Cloudflare (ingress `httpHostHeader`, KHÔNG xoá `Origin`, Access Bypass manifest/favicon) thuộc hạ tầng — chỉ tham khảo/thu thập thông tin, không tự sửa.
 

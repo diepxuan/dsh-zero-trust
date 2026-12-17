@@ -40,13 +40,16 @@ File này ghi chú các chi tiết riêng của môi trường `@diepxuan/dsh-ze
 - Tạo/sửa file dự án bằng write/edit tool
 - `mkdir`, `cp`, `mv` trong thư mục dự án
 - Thử nghiệm transform trên bản sao đặt trong `/tmp` (KHÔNG ghi vào profile)
+- `git push` lên nhánh PR mới hoặc PR đang mở liên quan; `gh pr create/edit` cho PR mới/PR liên quan — được phép tự động theo SOUL.md
+
+Quy tắc tuyệt đối: không push trực tiếp lên `main`; commit + push chỉ lên nhánh PR mới hoặc PR đang mở liên quan.
 
 **Ghi cần xin phép Sếp (chỉ chạy khi được approval):**
 
 - `node lib/index.js` (CLI standalone) — ghi đè file trong `/root/.dsh/profiles/`
 - `systemctl restart/reload/stop/start dsh-web` — kết thúc session agent đang chạy trong service
 - `dsh plugin --profile web add/remove /data/dsh-zero-trust` — thay đổi bundle profile
-- `git push`, `gh pr create/edit`, `gh pr merge/close` — thao tác remote/GitHub; chỉ khi Sếp ra lệnh ("push đi", "Em tạo PR đi", "merge")
+- `gh pr merge/close` — thao tác merge/đóng PR; chỉ khi Sếp yêu cầu rõ
 - `npm install/publish`, tải package, gọi API mutation bên ngoài
 - Mọi lệnh ghi ra ngoài workspace (`/root/.dsh/`, `/etc/systemd/`, ...)
 - Bất kỳ lệnh nào fail do sandbox/network/permission nhưng vẫn cần chạy để hoàn thành task
