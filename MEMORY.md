@@ -1,5 +1,7 @@
 # @diepxuan/dsh-zero-trust — Long-term Memory
 
+> Chuẩn hoá 2026-12-17: runtime hiện tại DSH; workspace `/data/dsh-zero-trust/`; Git: task/heartbeat tự tạo PR, chỉ commit + push lên PR mới hoặc PR đang mở liên quan, không push `main`, không tự merge/close. Ghi chú lịch sử giữ nguyên bối cảnh.
+
 Memory dài hạn cho Bột trên dự án `@diepxuan/dsh-zero-trust`. Mỗi entry khi có thay đổi cơ chế, sự cố hay bài học đều ghi vào đây. Đọc MEMORY.md trước mọi task lớn để không lặp lại lỗi cũ.
 
 Cập nhật lần cuối: khởi tạo cùng bộ 8 file instruction (theo yêu cầu Sếp).
@@ -13,7 +15,7 @@ Cập nhật lần cuối: khởi tạo cùng bộ 8 file instruction (theo yêu
 - Chỉ neutralize đúng 2 gate loopback theo README: gate 1 settings scope, gate 2 general document store; pattern neo vế phải, key-agnostic; KHÔNG vá server (Origin fence đã hỗ trợ trustedHosts upstream, privileged plane đã dùng browserAuth). Mọi lớp bảo vệ khác (Origin fence, cross-site/DNS-rebinding, `--trusted-host`, Cloudflare Access) bất biến.
 - KHÔNG tự `systemctl restart dsh-web` — giết session agent đang chạy trong service.
 - KHÔNG tự chạy patcher ghi vào `/root/.dsh/profiles/` — cần Sếp duyệt.
-- Remote `git@github.com:diepxuan/dsh-zero-trust.git`, branch `main`; mỗi task = 1 branch = 1 PR, không commit thẳng `main`, không tự push/PR/merge.
+- Remote `git@github.com:diepxuan/dsh-zero-trust.git`, branch `main`; mỗi task = 1 branch = 1 PR mới hoặc cập nhật PR đang mở liên quan; được tự tạo PR cho task/heartbeat; không commit thẳng `main`; không push `main`; không tự merge/close.
 
 ---
 
